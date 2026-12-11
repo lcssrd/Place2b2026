@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <!--
-  Place2b2026 (« The place to be », programme de formation 2026) - version 1.0
+  Place2b2026 (« The place to be », programme de formation 2026) - version 1.0.1
   Placement des étudiants en stage : carte, temps de trajet, placement automatique et parcours.
   Adapté aux 4 typologies de stage du programme 2026 : SPA, SPS, SPR et VDE.
   Dérivé de Place2Be (programme précédent) : https://github.com/lcssrd/Place2Be
@@ -1328,7 +1328,7 @@ td .db-sub{display:block;margin-top:1px}
       <button class="btn sm" type="button" data-act="clear-assign">Vider les placements</button>
       <button class="btn sm danger" type="button" data-act="reset-all">Nouvelle session</button>
     </div>
-    <p class="about">Place2b2026 <span id="aboutVer">v1.0</span> · © 2026 Lucas Seraudie · Logiciel libre sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a>, fourni sans aucune garantie · <a href="https://github.com/lcssrd/Place2b2026" target="_blank" rel="noopener">Code source</a></p>
+    <p class="about">Place2b2026 <span id="aboutVer">v1.0.1</span> · © 2026 Lucas Seraudie · Logiciel libre sous licence <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a>, fourni sans aucune garantie · <a href="https://github.com/lcssrd/Place2b2026" target="_blank" rel="noopener">Code source</a></p>
     <div class="dlg-foot"><button class="btn primary" value="ok" type="submit">Terminé</button></div>
   </form>
 </dialog>
@@ -1386,7 +1386,7 @@ const REF_BUILTIN_STAMP = "aucune-liste-integree";
 <script>
 'use strict';
 /* =========================================================
-   Place2b2026 (« The place to be », programme 2026) v1.0 — placement des étudiants en stage (application autonome)
+   Place2b2026 (« The place to be », programme 2026) v1.0.1 — placement des étudiants en stage (application autonome)
    © 2026 Lucas Seraudie — logiciel libre sous licence GNU GPL v3 (voir l'en-tête du fichier)
    Données sauvegardées dans un fichier .json (+ copie locale)
    ========================================================= */
@@ -1438,7 +1438,7 @@ $$('[data-icon]').forEach(el => { el.outerHTML = ico(el.dataset.icon, 18); });
 
 /* ---------- État ---------- */
 /* version de l'application et crédit de l'auteur (à garder dans toute version modifiée) */
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.0.1';
 const APP_REPO = 'https://github.com/lcssrd/Place2b2026';
 $('#aboutVer').textContent = 'v' + APP_VERSION;
 const LS_KEY = 'place2b2026:v1';   // distinct de Place2Be : les deux outils peuvent cohabiter
@@ -1966,7 +1966,7 @@ function addrCard(l){
 function renderRefInfo(){
   if (!REF || REF.stamp !== refStamp()) buildRef();
   const ns = (S.refStages || []).length, n = REF.list.length - ns, e = Object.keys(S.refEdits || {}).length;
-  $('#refInfo').textContent = `${S.refCustom ? `${n} établissements · liste importée le ${new Date(S.refCustomAt).toLocaleDateString('fr-FR')}` : n ? `${n} établissements · liste intégrée à l'application` : 'Aucune liste importée : les lieux sans adresse sont localisés par leur nom et leur commune'}${ns ? ` · ${ns} adresse${ns > 1 ? 's' : ''} lue${ns > 1 ? 's' : ''} dans les fichiers de stages` : ''}${e ? ` · ${e} adresse${e > 1 ? 's' : ''} saisie${e > 1 ? 's' : ''} à la main` : ''}`;
+  $('#refInfo').textContent = `${S.refCustom ? `${n} établissement${n > 1 ? 's' : ''} · liste importée le ${new Date(S.refCustomAt).toLocaleDateString('fr-FR')}` : n ? `${n} établissement${n > 1 ? 's' : ''} · liste intégrée à l'application` : 'Aucune liste importée : les lieux sans adresse sont localisés par leur nom et leur commune'}${ns ? ` · ${ns} adresse${ns > 1 ? 's' : ''} lue${ns > 1 ? 's' : ''} dans les fichiers de stages` : ''}${e ? ` · ${e} adresse${e > 1 ? 's' : ''} saisie${e > 1 ? 's' : ''} à la main` : ''}`;
   $('#refResetBtn').classList.toggle('hidden', !S.refCustom && !S.refStages);
 }
 async function importRefFile(file){
@@ -1984,7 +1984,7 @@ async function importRefFile(file){
   if (!list.length) return toast('Aucun établissement trouvé dans ce fichier.', { err:true });
   S.refCustom = list; S.refCustomAt = new Date().toISOString(); REF = null;
   renderRefInfo(); invalidateRef();
-  toast(`Liste d'adresses mise à jour : ${list.length} établissements.`);
+  toast(`Liste d'adresses mise à jour : ${list.length} établissement${list.length > 1 ? 's' : ''}.`);
 }
 
 /* ---------- Temps de trajet (OSRM, voiture) ---------- */
