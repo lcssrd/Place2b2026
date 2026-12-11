@@ -1,6 +1,6 @@
 # Place2b2026 (« The place to be », programme 2026)
 
-**Version 1.0.1** · Licence [GNU GPL v3](LICENSE) · © 2026 Lucas Seraudie · Dépôt : <https://github.com/lcssrd/Place2b2026>
+**Version 1.0.2** · Licence [GNU GPL v3](LICENSE) · © 2026 Lucas Seraudie · Dépôt : <https://github.com/lcssrd/Place2b2026>
 
 Place2b2026 sert à placer les étudiants infirmiers en stage selon le **programme de formation 2026** et ses **4 typologies de stage** (SPA, SPS, SPR, VDE). Tout tient dans un seul fichier HTML (`Place2b2026.html`) qui s'ouvre dans le navigateur. Il n'y a rien à installer, ni serveur, ni compte à créer. L'interface adopte un style « Brutalist » : contours francs, ombres dures, aplats de couleur.
 
@@ -525,6 +525,11 @@ Tout le code se trouve dans `Place2b2026.html`, organisé ainsi :
 ---
 
 ## 19. Historique des versions
+
+### 1.0.2 — 11 décembre 2026
+
+- Barre du haut lisible sur les écrans de portable : entre 861 et 1640 px de large, le titre ne passe plus sous les onglets et le bouton Réglages reste à l'écran (barre compacte jusqu'à 1640 px, sur deux lignes jusqu'à 1400 px).
+- Sur mobile, les séparateurs de la barre du haut sont masqués ; barres de défilement aux couleurs du thème.
 
 ### 1.0.1 — 11 décembre 2026
 
