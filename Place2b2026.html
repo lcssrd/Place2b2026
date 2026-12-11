@@ -1066,6 +1066,27 @@ dialog::backdrop{background:rgba(26,29,41,.5);backdrop-filter:none}
 .parc-item .lbl{font-weight:600}
 .parc-item .et{font-weight:600}
 
+/* Barre du haut sur les écrans de portable : sans ces règles, entre 861 et 1640 px,
+   le titre passe sous les onglets et le bouton Réglages sort de l'écran.
+   Jusqu'à 1640 px : version compacte (sans icônes ni « les ») ; jusqu'à 1400 px : deux lignes. */
+@media (width > 860px) and (max-width:1640px){
+  .topbar{gap:16px;padding:0 16px}
+  .btn .lbl-long{display:none}
+  .view-tab span,.view-tab svg,.actions .btn span[data-icon],.actions .btn > svg{display:none}
+}
+@media (width > 860px) and (max-width:1400px){
+  .topbar{height:116px;flex-wrap:wrap;align-content:center;row-gap:10px}
+  .actions{flex-basis:100%;justify-content:flex-end}
+  .layout{height:calc(100% - 116px)}
+  .pview{height:calc(100% - 116px - 28px)}
+}
+/* sur mobile, la barre passe à la ligne : les séparateurs n'ont plus de sens */
+@media (max-width:860px){
+  .actions .sep{display:none}
+}
+/* barres de défilement aux couleurs du thème */
+html{scrollbar-color:var(--line-2) transparent}
+
 @media (max-width:860px){
   .layout{padding:10px;gap:10px}
   .side{border-bottom:var(--sw) solid var(--ds-stroke)}
